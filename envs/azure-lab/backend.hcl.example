@@ -1,0 +1,5 @@
+# Copy to backend.hcl after creating the storage account (see README)
+resource_group_name  = "rg-tfstate"
+storage_account_name = "sttfstatemike01"
+container_name       = "tfstate"
+key                  = "azure-lab.tfstate"
