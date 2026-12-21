@@ -1,0 +1,21 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets and local config (examples are committed instead)
+*.tfvars
+!*.tfvars.example
+backend.hcl
+.env
+
+# OS / editor
+.DS_Store
+.vscode/
