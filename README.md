@@ -72,6 +72,17 @@ aws s3 ls s3://<logs_bucket output>
 
 Every pull request runs `terraform fmt -check`, `init -backend=false` and `validate` for each root module. A plan job with cloud credentials (OIDC, no stored keys) is the next step.
 
+## Operational notes
+
+Issues hit while running this in a real Azure subscription, and how they were handled.
+
+| Issue | Diagnosis | Resolution |
+| --- | --- | --- |
+| `SkuNotAvailable` on VM create (B1s, B2ats_v2, D2s_v5 across eastus, eastus2, centralus) | Regional capacity restriction on the subscription, not a code fault | Wrote a probe loop that tests region and size pairs with throwaway VMs; size and region are variables, so the fix was a tfvars change with no code edits |
+| Region change planned 7 add / 6 destroy | `location` forces replacement; the subnet has no location, so it wasn't replaced with its parent VNet, which would leave orphaned state | Clean `destroy` then `apply` instead of an in-place replace |
+| "Provider produced inconsistent result" on subnet | Azure eventual consistency: resource read back before it was visible | `terraform state list` to confirm the partial build, then re-ran `apply`, which created only the 4 missing resources |
+| State lost between sessions | Ephemeral Cloud Shell, local state file | Cleaned orphaned resources with the Azure CLI; remote state backend is next (see ADR 0001) |
+
 ## Roadmap
 
 - [ ] Remote state for both clouds
