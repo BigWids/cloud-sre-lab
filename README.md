@@ -72,6 +72,19 @@ aws s3 ls s3://<logs_bucket output>
 
 Every pull request runs `terraform fmt -check`, `init -backend=false` and `validate` for each root module. A plan job with cloud credentials (OIDC, no stored keys) is the next step.
 
+## Verified in a live deployment
+
+Both environments were applied, tested from inside the instances, and destroyed.
+
+| Check | Azure | AWS |
+| --- | --- | --- |
+| Resources created | 8 | 13 |
+| SSH from allowed IP only | ✅ | ✅ |
+| Identity without stored keys | Managed identity via instance metadata | IAM role (`assumed-role/role-lab-ec2`) |
+| Least privilege | — | Write to bucket: denied · List all buckets: denied · Read own bucket: allowed |
+| Metadata hardening | — | IMDSv2 enforced (tokenless request returns `401`) |
+| Clean teardown | 8 destroyed | 13 destroyed |
+
 ## Operational notes
 
 Issues hit while running this in a real Azure subscription, and how they were handled.
@@ -82,6 +95,7 @@ Issues hit while running this in a real Azure subscription, and how they were ha
 | Region change planned 7 add / 6 destroy | `location` forces replacement; the subnet has no location, so it wasn't replaced with its parent VNet, which would leave orphaned state | Clean `destroy` then `apply` instead of an in-place replace |
 | "Provider produced inconsistent result" on subnet | Azure eventual consistency: resource read back before it was visible | `terraform state list` to confirm the partial build, then re-ran `apply`, which created only the 4 missing resources |
 | State lost between sessions | Ephemeral Cloud Shell, local state file | Cleaned orphaned resources with the Azure CLI; remote state backend is next (see ADR 0001) |
+| `invalid value for name (cannot begin with sg-)` on security group | AWS reserves the `sg-` prefix for security group IDs; `terraform validate` checks syntax, not provider naming rules | Renamed to `<name>-ssh-sg`; caught on first real apply, which is why deployment testing matters beyond CI |
 
 ## Roadmap
 
