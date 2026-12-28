@@ -21,3 +21,9 @@ variable "runbook_base_url" {
   type        = string
   default     = "https://github.com/YOUR-USER/sre-playbook/blob/main/runbooks"
 }
+
+variable "notify" {
+  description = "Datadog notification handle, e.g. @slack-channel or @you@example.com"
+  type        = string
+  default     = "@slack-sre-alerts"
+}
