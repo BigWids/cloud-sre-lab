@@ -39,7 +39,7 @@ resource "aws_route_table_association" "public" {
 }
 
 resource "aws_security_group" "ssh" {
-  name        = "sg-${var.name}-ssh"
+  name        = "${var.name}-ssh-sg"
   description = "SSH from admin CIDR only"
   vpc_id      = aws_vpc.this.id
   tags        = var.tags
