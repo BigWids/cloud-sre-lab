@@ -10,7 +10,7 @@ terraform {
 
   # Remote state: uncomment, then run
   #   terraform init -backend-config=backend.hcl -migrate-state
-  # backend "s3" {}
+   backend "s3" {}
 }
 
 provider "aws" {
