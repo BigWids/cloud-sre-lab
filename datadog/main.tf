@@ -16,7 +16,7 @@ provider "datadog" {
 }
 
 locals {
-  notify = "@slack-${var.slack_channel}"
+  notify = var.notify
   tags   = ["env:${var.env}", "team:sre", "managed-by:terraform"]
 }
 
@@ -32,7 +32,7 @@ locals {
     }
     disk_full = {
       name     = "[${var.env}] Disk almost full on {{host.name}} {{device.name}}"
-      query    = "max(last_5m):max:system.disk.in_use{env:${var.env}} by {host,device} > 0.9"
+      query    = "max(last_5m):max:system.disk.in_use{env:${var.env},!device:/dev/loop*} by {host,device} > 0.9"
       critical = 0.9
       warning  = 0.8
       what     = "A disk is more than 90% used."
