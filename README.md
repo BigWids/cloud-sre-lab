@@ -99,7 +99,8 @@ Issues hit while running this in a real Azure subscription, and how they were ha
 
 ## Roadmap
 
-- [ ] Remote state for both clouds
+- [x] Remote state for AWS (S3 with versioning and native locking)
+- [ ] Remote state for Azure
 - [ ] Plan on pull request using GitHub OIDC
 - [ ] Private subnet + NAT gateway in AWS
 - [ ] Datadog agent installed by cloud-init
