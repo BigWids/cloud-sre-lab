@@ -105,3 +105,4 @@ Issues hit while running this in a real Azure subscription, and how they were ha
 - [ ] Private subnet + NAT gateway in AWS
 - [ ] Datadog agent installed by cloud-init
 - [ ] Azure Key Vault with a private endpoint
+- [ ] | New disk monitor alerted immediately while Datadog's built-in disk monitor stayed OK | Snap packages mount as read-only squashfs loop devices that always report 100% full; the custom query watched every device | Excluded `device:/dev/loop*` in the query and applied it as an in-place change (same monitor ID and history) |
